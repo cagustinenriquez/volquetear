@@ -1,0 +1,16 @@
+{
+  "name": "Volquetear",
+  "short_name": "Volquetear",
+  "description": "Marcá volquetes en el mapa para rescatar materiales.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#E8E4DC",
+  "theme_color": "#C2410C",
+  "icons": [
+    { "src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/static/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
