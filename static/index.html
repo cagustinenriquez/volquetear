@@ -235,6 +235,7 @@
   // Config (business numbers mirror domain.py; the backend re-checks them)
   // ===========================================================================
   const ACCURACY_OK_M = 30;      // GPS worse than this -> "refining location"
+  const COARSE_LOCATION_M = 500; // worse than this -> precise location is probably off
   const MARK_RADIUS_M = 200;     // can only mark within 200 m of yourself
   const EXPIRY_DAYS = 7;
   const HOLD_SECONDS = 8;        // time to undo / drag before sending
@@ -410,6 +411,11 @@
       dot = 'red'; strong = state.geoError; rest = ' · activala para marcar';
     } else if (!state.user) {
       strong = 'Buscando ubicación…';
+    } else if (state.user.accuracy > COARSE_LOCATION_M) {
+      // Phone only shares an approximate area (precise location off / no GPS fix).
+      dot = 'amber'; strong = 'Ubicación aproximada';
+      rest = ` · activá la ubicación precisa (±${Math.round(state.user.accuracy)} m)`;
+      label = 'Activá la ubicación precisa';
     } else if (!gpsReady()) {
       dot = 'amber'; strong = 'Afinando ubicación…';
       rest = ` · precisión ±${Math.round(state.user.accuracy)} m`;
